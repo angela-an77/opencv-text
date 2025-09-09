@@ -20,6 +20,7 @@ cv2.imshow("Resized (Width) via Function with inter linear", resized_linear)
 
 r = 50.0 / image.shape[0]
 dim = (int(image.shape[1] * r), 50)
+
 resized_cubic = cv2.resize(image, dim, interpolation = cv2.INTER_CUBIC)
 cv2.imshow("Resized (Height) with inter cubic", resized_cubic)
 resized_nearest = imutils.resize(image, height = 200, inter = cv2.INTER_NEAREST)
