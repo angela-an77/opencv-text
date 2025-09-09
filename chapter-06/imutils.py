@@ -7,13 +7,34 @@ def translate(image, x, y):
 
     return shifted
 
-def rotate(image, angle, center, scale):
+def rotate(image, angle, center = None, scale = 1.0):
     (h, w) = image.shape[:2]
 
     if center is None:
-        center = (w // 2, h //2)
+        center = (w // 3, h //2)
 
     M = cv2.getRotationMatrix2D(center, angle, scale)
     rotated = cv2.warpAffine(image, M, (w, h))
 
     return rotated
+
+def resize(image, width = None, height = None, inter = cv2.INTER_AREA):
+    dim = None
+    (h, w) = image.shape[:2]
+
+    if width is None and height is None:
+        return image
+
+    elif width is None:
+        r = height / float(h)
+        dim = (int(w * r), height)
+
+    elif height is None:
+        r = width / float(w)
+        dim = (width, int(h * r))
+
+    else:
+        dim = (width, height)
+
+    resized = cv2.resize(image, dim, interpolation = inter)
+    return resized
