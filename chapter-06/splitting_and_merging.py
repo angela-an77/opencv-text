@@ -14,7 +14,7 @@ cv2.imshow("Green", G)
 cv2.imshow("Blue", B)
 
 merged = cv2.merge([B, G, R])
-cv2.imshow("Merged", merged)
+cv2.imshow("Merged RGB", merged)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 
@@ -23,4 +23,25 @@ cv2.imshow("Red", cv2.merge([zeros, zeros, R]))
 cv2.imshow("Green", cv2.merge([zeros, G, zeros]))
 cv2.imshow("Blue", cv2.merge([B, zeros, zeros]))
 cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+
+(H, S, V) = cv2.split(hsv)
+
+cv2.imshow("Hue", H)
+cv2.imshow("Saturation", S)
+cv2.imshow("Value", V)
+
+merged = cv2.merge([H, S, V])
+cv2.imshow("Merged HSV", merged)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+zeros = np.zeros(hsv.shape[:2], dtype = "uint8")
+cv2.imshow("Value", cv2.merge([zeros, zeros, V]))
+cv2.imshow("Saturation", cv2.merge([zeros, S, zeros]))
+cv2.imshow("Hue", cv2.merge([H, zeros, zeros]))
+cv2.waitKey(0)
+cv2.destroyAllWindows()
 
