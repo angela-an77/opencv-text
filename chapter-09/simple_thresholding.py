@@ -11,15 +11,23 @@ image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 blurred = cv2.GaussianBlur(image, (5, 5), 0)
 cv2.imshow("Image", image)
 
-(T, thresh) = cv2.threshold(blurred, 155, 255, cv2.THRESH_BINARY)
+# Lefct is unblurred, Right is blurred
+(T, thresh) = cv2.threshold(image, 155, 255, cv2.THRESH_BINARY)
+(T, thresh_blurred) = cv2.threshold(blurred, 155, 255, cv2.THRESH_BINARY)
+thresh = np.hstack([thresh, thresh_blurred])
 cv2.imshow("Threshold Binary", thresh)
-print(T)
 
-(T, threshInv) = cv2.threshold(blurred, 155, 255, cv2.THRESH_BINARY_INV)
-cv2.imshow("Threshold Binary Inverse", threshInv)
-print(T)
+(T, threshInv) = cv2.threshold(image, 155, 255, cv2.THRESH_BINARY_INV)
+(T, threshInv_blurred) = cv2.threshold(blurred, 155, 255, cv2.THRESH_BINARY_INV)
+threshInv_stacked = np.hstack([threshInv, threshInv_blurred])
+cv2.imshow("Threshold Binary Inverse", threshInv_stacked)
 
-cv2.imshow("Coins", cv2.bitwise_and(image, image, mask = threshInv))
+coins = np.hstack([
+    cv2.bitwise_and(image, image, mask = threshInv), 
+    cv2.bitwise_and(image, image, mask = threshInv_blurred)
+    ])
+
+cv2.imshow("Coins", coins)
 cv2.waitKey(0)
 
 
