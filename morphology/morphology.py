@@ -19,7 +19,7 @@ array([[1, 1, 1, 1, 1],
 """
 
 # Elliptical Kernel
-elliptical = cv.getStructuringElement(cv.MORPH_RECT, (5,5))
+elliptical = cv.getStructuringElement(cv.MORPH_ELLIPSE, (5,5))
 """
 array([[0, 0, 1, 0, 0],
        [1, 1, 1, 1, 1],
@@ -29,7 +29,7 @@ array([[0, 0, 1, 0, 0],
 """
 
 # Cross-shaped Kernel
-cross = cv.getStructuringElement(cv.MORPH_RECT, (5,5))
+cross = cv.getStructuringElement(cv.MORPH_CROSS, (5,5))
 """
 array([[0, 0, 1, 0, 0],
        [0, 0, 1, 0, 0],
@@ -39,7 +39,7 @@ array([[0, 0, 1, 0, 0],
 """
 
 # Diamond-shaped Kernel
-diamond = cv.getStructuringElement(cv.MORPH_RECT, (5,5))
+diamond = cv.getStructuringElement(cv.MORPH_DIAMOND, (5,5))
 """
 array([[0, 0, 1, 0, 0],
        [0, 1, 1, 1, 0],
